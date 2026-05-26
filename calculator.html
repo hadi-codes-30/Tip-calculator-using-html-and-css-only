@@ -1,0 +1,210 @@
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator</title>
+  <style>
+    body {
+      background-color: #f0f4f8;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 10px;
+      padding: 30px;
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1a1a2e;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    p.subtitle {
+      text-align: center;
+      color: #888888;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: #333333;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 15px;
+      margin-bottom: 6px;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tip-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .tip-btn {
+      flex: 1;
+      padding: 9px 0;
+      background-color: #f0f4f8;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333333;
+    }
+
+    .tip-btn.active {
+      background-color: #2563eb;
+      color: white;
+      border-color: #2563eb;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eeeeee;
+      margin: 20px 0;
+    }
+
+    .result-box {
+      background-color: #1a1a2e;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .result-box .per-person-label {
+      color: #aaaaaa;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .result-box .per-person-amount {
+      color: white;
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #333355;
+      padding: 8px 0;
+    }
+
+    .result-row .r-label {
+      color: #aaaaaa;
+      font-size: 13px;
+    }
+
+    .result-row .r-value {
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 11px;
+      background-color: white;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #555555;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      background-color: #f0f4f8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+
+    <h1>Tip Calculator</h1>
+    <p class="subtitle">Split bills easily</p>
+
+    
+    <label for="bill">Bill Amount (Rs)</label>
+    <input type="number" id="bill" placeholder="Enter bill amount">
+    <p class="error">Enter a positive bill amount.</p>
+
+    
+    <label>Tip Percentage</label>
+    <div class="tip-buttons">
+      <button class="tip-btn">10%</button>
+      <button class="tip-btn active">15%</button>
+      <button class="tip-btn">20%</button>
+      <button class="tip-btn">25%</button>
+    </div>
+    <input type="number" placeholder="Custom %" id="tip" value="15">
+    <p class="error">Tip must be between 0% and 100%.</p>
+
+    
+    <label for="people">Number of People</label>
+    <input type="number" id="people" placeholder="1" value="1">
+    <p class="error">Must be at least 1 person.</p>
+
+    <hr class="divider">
+
+
+    <div class="result-box">
+      <p class="per-person-label">Per Person</p>
+      <p class="per-person-amount">Rs 0.00</p>
+
+      <div class="result-row">
+        <span class="r-label">Bill Amount</span>
+        <span class="r-value">Rs 0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Tip Amount</span>
+        <span class="r-value">Rs 0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Grand Total</span>
+        <span class="r-value">Rs 0.00</span>
+      </div>
+      <div class="result-row">
+        <span class="r-label">Each Person Pays</span>
+        <span class="r-value">Rs 0.00</span>
+      </div>
+    </div>
+
+    
+    <button class="reset-btn">↺ Reset</button>
+
+  </div>
+
+
+
+</body></html>
